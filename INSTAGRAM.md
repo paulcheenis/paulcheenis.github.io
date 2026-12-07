@@ -1,9 +1,13 @@
-# Instagram → pictures page
+# Instagram sync
 
 Every six hours a GitHub Action asks Instagram for the newest media on
 @paid4winrar, downloads anything new into `Assets/ig/`, and rebuilds the pages.
-Pictures land at the top of `pictures.html` and the first six also sit on the
-home page. Each one links back to the post on Instagram.
+Sketch pages land on `sketch.html`; the first few also sit on the home page.
+Each one links back to the post on Instagram.
+
+> December 2026: the `pictures.html` page was removed. "Digital" posts are
+> still downloaded and mirrored into `Assets/`, but they are no longer
+> rendered on any page.
 
 Nothing is pushed anywhere else, and no third-party script, widget or cookie
 touches the site. GitHub copies the files once; visitors only ever load your own
@@ -64,8 +68,9 @@ Then: Actions → **instagram sync** → Run workflow. First run puts everything
 ```
 
 Sketch means paper: pencil, ballpoint, ink, photographed notebook pages. Those go
-to `sketch.html`. Digital goes to `pictures.html`. A post that is in neither list
-is treated as a sketch, since that is most of the account.
+to `sketch.html`. Digital is no longer rendered anywhere (the pictures page was
+removed); it is only mirrored. A post that is in neither list is treated as a
+sketch, since that is most of the account.
 
 Every mirrored post is in there already. To move one, move its id between the two
 lists and rerun `py tools/build_pages.py`.
@@ -90,8 +95,7 @@ short "video" note saved in the JSON. Posts that scroll out of the API window
 stay on the site, because the JSON keeps them.
 
 `build_pages.py` reads `tools/instagram.json` if it is there and puts those
-tiles first. Delete the file and the site goes back to the four hand-added
-pictures.
+tiles first. Delete the file and the site goes back to the hand-curated lists.
 
 ## Running it by hand
 

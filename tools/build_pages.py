@@ -21,7 +21,6 @@ SITE = "paidforwinrar.com"
 NAV = [
     ("index.html", "home"),
     ("comics.html", "comics"),
-    ("pictures.html", "pictures"),
     ("sketch.html", "sketches"),
     ("about.html", "about"),
     ("suggestions.html", "suggestions"),
@@ -168,7 +167,6 @@ FOOT = """</main>
     <span>© <span data-year>2025</span> paulcheenis</span>
     <span>·</span>
     <a href="comics.html">comics</a>
-    <a href="pictures.html">pictures</a>
     <a href="suggestions.html">suggestions</a>
     <span class="hand">hand-made, badly hosted, worth it</span>
   </div>
@@ -304,7 +302,6 @@ def build_index() -> None:
       <h1 class="kicker">comics and shit</h1>
       <div class="hero-actions">
         <a class="btn btn--primary" href="comics.html#{latest[0]}">latest comic →</a>
-        <a class="btn" href="pictures.html">look at pictures</a>
       </div>
     </div>
   </section>
@@ -330,19 +327,9 @@ def build_index() -> None:
 {chr(10).join(comic_block(c) for c in recent)}
     </div>
   </section>
-
-  <section class="section wrap">
-    <div class="section-head">
-      <h2>Pictures</h2>
-      <a class="more" href="pictures.html">everything →</a>
-    </div>
-    <div class="gallery">
-{chr(10).join(tile(p) for p in ALL_PICTURES[:6])}
-    </div>
-  </section>
 """
-    page("index.html", "paulcheenis — comics and pictures",
-         "Comics, sketches and random pictures by paulcheenis.", "home", body)
+    page("index.html", "paulcheenis — comics and sketches",
+         "Comics and sketches by paulcheenis.", "home", body)
 
 
 def build_comics() -> None:
@@ -360,24 +347,6 @@ def build_comics() -> None:
 """
     page("comics.html", "comics — paulcheenis",
          "Every comic on the site, newest first.", "comics", body)
-
-
-def build_pictures() -> None:
-    body = f"""  <section class="page-head wrap">
-    <p class="kicker">offcuts</p>
-    <h1>Pictures</h1>
-    <p class="lede">Things that aren't a comic. Click one to open it.
-    The instagram ones put themselves here.</p>
-  </section>
-
-  <section class="section wrap">
-    <div class="gallery">
-{chr(10).join(tile(p) for p in ALL_PICTURES)}
-    </div>
-  </section>
-"""
-    page("pictures.html", "pictures — paulcheenis",
-         "Sketches, gifs and assorted pictures.", "pictures", body)
 
 
 def build_sketch() -> None:
@@ -426,7 +395,7 @@ def build_about() -> None:
     <div class="panel">
       <p>This is my personal website, where I practise drawing and slowly get better
          at building things on the internet.</p>
-      <p>I post comics when one is finished and pictures when I like them enough.
+      <p>I post comics when one is finished and sketches when I like them enough.
          There is no posting schedule and there never will be.</p>
       <p>Everything here is drawn by me. The site is a pile of HTML files, a stylesheet
          and one small script — no framework, no build step, no cookies.</p>
@@ -515,7 +484,6 @@ def build_404() -> None:
 def main() -> None:
     build_index()
     build_comics()
-    build_pictures()
     build_sketch()
     build_projects()
     build_about()
