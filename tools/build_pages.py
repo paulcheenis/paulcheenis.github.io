@@ -168,7 +168,6 @@ FOOT = """</main>
     <span>·</span>
     <a href="comics.html">comics</a>
     <a href="suggestions.html">suggestions</a>
-    <span class="hand">hand-made, badly hosted, worth it</span>
   </div>
 </footer>
 <script src="script.js"></script>
@@ -336,7 +335,6 @@ def build_comics() -> None:
     body = f"""  <section class="page-head wrap">
     <p class="kicker">the archive</p>
     <h1>Comics</h1>
-    <p class="lede">{len(COMICS)} so far, newest first. Click any of them to see it full size.</p>
   </section>
 
   <section class="section wrap">
@@ -353,8 +351,6 @@ def build_sketch() -> None:
     body = f"""  <section class="page-head wrap">
     <p class="kicker">sketches</p>
     <h1>Sketches</h1>
-    <p class="lede">The looser stuff — pencil, gifs, things that never became a comic.
-    The notebook pages from instagram land here too.</p>
   </section>
 
   <section class="section wrap">
